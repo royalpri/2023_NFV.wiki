@@ -85,3 +85,115 @@ Port Description TLV
 topology/pod-2/paths-2023/pathep-[eth1/10]
 Port Description TLV
 topology/pod-2/paths-2022/pathep-[eth1/20]
+
+
+
+
+
+======= 2.10.19.82 ===========
+
+[root@doneec01nov011 ~]# ethtool -i p1p1
+driver: i40e
+version: 2.10.19.82
+firmware-version: 6.80 0x80003d1a 18.8.9
+expansion-rom-version: 
+bus-info: 0000:3b:00.0
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+[root@doneec01nov011 ~]# 
+
+
+##lldp
+#i40e_path=/sys/kernel/debug/i40e
+#for dev in $i40e_path/*;
+#do
+#    [ -e "$dev" ] || break
+#    echo lldp stop > "${dev}/command"
+#done
+
+
+vendor=`dmidecode -s bios-vendor `
+
+if [ "$vendor" = "HPE" ] ; then
+
+for my_int in `ls -l /sys/class/net/ | awk '{ print $9 }' | egrep ens.f.`
+do
+    ethtool --set-priv-flags $my_int disable-fw-lldp on
+    lldptool set-lldp -i $my_int adminStatus=rxtx
+    lldptool -T -i $my_int -V sysName enableTx=yes
+    lldptool -T -i $my_int -V portDesc enableTx=yes
+    lldptool -T -i $my_int -V sysDesc enableTx=yes
+    lldptool -T -i $my_int -V sysCap enableTx=yes
+    lldptool -T -i $my_int -V mngAddr enableTx=yes
+done
+
+else
+for my_int in `ls -l /sys/class/net/ | awk '{ print $9 }' | awk '{ if(substr($1,1,1)=="p") print substr($1,1,4) }' | sort | uniq`
+do
+    ethtool --set-priv-flags $my_int disable-fw-lldp on
+    lldptool set-lldp -i $my_int adminStatus=rxtx
+    lldptool -T -i $my_int -V sysName enableTx=yes
+    lldptool -T -i $my_int -V portDesc enableTx=yes
+    lldptool -T -i $my_int -V sysDesc enableTx=yes
+    lldptool -T -i $my_int -V sysCap enableTx=yes
+    lldptool -T -i $my_int -V mngAddr enableTx=yes
+done
+
+fi
+
+
+======= 2.4.10 ===========
+
+
+[root@sojgcc01nov035 ~]# ethtool -i p1p1
+driver: i40e
+version: 2.4.10
+firmware-version: 6.80 0x80003d72 18.8.9
+expansion-rom-version: 
+bus-info: 0000:3b:00.0
+supports-statistics: yes
+supports-test: yes
+supports-eeprom-access: yes
+supports-register-dump: yes
+supports-priv-flags: yes
+
+
+
+##lldp
+i40e_path=/sys/kernel/debug/i40e
+for dev in $i40e_path/*;
+do
+    [ -e "$dev" ] || break
+    echo lldp stop > "${dev}/command"
+done
+
+
+vendor=`dmidecode -s bios-vendor `
+
+if [ "$vendor" = "HPE" ] ; then
+
+for my_int in `ls -l /sys/class/net/ | awk '{ print $9 }' | egrep ens.f.`
+do
+    lldptool set-lldp -i $my_int adminStatus=rxtx
+    lldptool -T -i $my_int -V sysName enableTx=yes
+    lldptool -T -i $my_int -V portDesc enableTx=yes
+    lldptool -T -i $my_int -V sysDesc enableTx=yes
+    lldptool -T -i $my_int -V sysCap enableTx=yes
+    lldptool -T -i $my_int -V mngAddr enableTx=yes
+done
+
+else
+for my_int in `ls -l /sys/class/net/ | awk '{ print $9 }' | awk '{ if(substr($1,1,1)=="p") print substr($1,1,4) }' | sort | uniq`
+do
+    lldptool set-lldp -i $my_int adminStatus=rxtx
+    lldptool -T -i $my_int -V sysName enableTx=yes
+    lldptool -T -i $my_int -V portDesc enableTx=yes
+    lldptool -T -i $my_int -V sysDesc enableTx=yes
+    lldptool -T -i $my_int -V sysCap enableTx=yes
+    lldptool -T -i $my_int -V mngAddr enableTx=yes
+done
+
+fi
