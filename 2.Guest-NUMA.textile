@@ -1,0 +1,26 @@
+[root@lab-nov019 ~]# rpm -qa | grep -E "libvirt|qemu-img|qemu-kvm"
+libvirt-daemon-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-nodedev-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-scsi-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-rbd-3.2.0-14.el7_4.3.x86_64
+qemu-kvm-1.5.3-141.el7_4.2.x86_64
+libvirt-python-3.2.0-3.el7_4.1.x86_64
+libvirt-daemon-driver-nwfilter-3.2.0-14.el7_4.3.x86_64
+qemu-kvm-common-1.5.3-141.el7_4.2.x86_64
+libvirt-daemon-driver-secret-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-core-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-iscsi-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-qemu-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-logical-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-mpath-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-kvm-3.2.0-14.el7_4.3.x86_64
+libvirt-client-3.2.0-14.el7_4.3.x86_64
+libvirt-libs-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-config-nwfilter-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-network-3.2.0-14.el7_4.3.x86_64
+qemu-img-1.5.3-141.el7_4.2.x86_64
+libvirt-daemon-driver-interface-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-gluster-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-disk-3.2.0-14.el7_4.3.x86_64
+libvirt-daemon-driver-storage-3.2.0-14.el7_4.3.x86_64
+[root@lab-nov019 ~]# 
