@@ -1,24 +1,24 @@
-
-[local]TEST_UPF01_CS01# show boot 
+show boot
 
 boot system priority 10 \
     image /flash/staros.bin \
     config /flash/system.cfg
 
-[local]TEST_UPF01_CS01# dir /flash/sftp
-total 188032
--rw-rw-r--    1 root     root          9880 Apr  8 09:07 UPF01_LAB_config.cfg
--rw-rw-r--    1 root     root     192527360 Apr  8 09:07 qvpc-si-21.25.10.bin
-drwxrwxr-x    2 root     root          4096 Apr  8 08:42 yang
-188088  /flash/sftp
-Filesystem           1K-blocks      Used Available Use% Mounted on
-/var/run/storage/flash/part1
-                       4184740    366296   3818444   9% /mnt/user/.auto/onboard/flash
-[local]TEST_UPF01_CS01# autoconfirm 
-[local]TEST_UPF01_CS01# config
-[local]TEST_UPF01_CS01(config)#   cli hidden
-[local]TEST_UPF01_CS01(config)#   license key "\
-# VER=1|DOI=1630440588|ISS=3|NUM=212705|CMT=SWIFT_License|LSG=200000|LEC\
-# =400000|FIS=Y|FR4=Y|FTC=Y|FSR=Y|FPM=Y|FID=Y|FI6=Y|FLI=Y|FFA=Y|FCA=Y|FT\
-# P=Y|FTA=Y|FDR=Y|FDC=Y|FGR=Y|FAA=Y|FDQ=Y|FEL=Y|BEP=Y|FAI=Y|FCP=Y|LCF=20\
-# 0000|LPP=200000|LSF=200000|FLS=Y|LGW=200000|HIL=XT2|LSB=200000|FIB=Y|F
+dir /flash/sftp
+
+autoconfirm
+
+config
+cli hidden
+...
+..
+
+
+
+
+cli test-commands password boxer
+debug bang bash
+cd /flash/sftp
+ls -ltr
+total 188048
+rm -rf UPF01_LAB_config.cfg 
