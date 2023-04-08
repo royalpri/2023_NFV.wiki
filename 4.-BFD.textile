@@ -1,0 +1,88 @@
+
+config terminal
+   vlan 2001
+     name TEST_C_UPF_AC_UPF01_ext_svc1
+     exit
+   interface vlan 2001
+    description TEST_C_UPF_AC_UPF01_ext_svc1
+    ip address 39.18.146.30/28
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2001 39.18.146.17
+
+vlan 2002
+     name TEST_C_UPF_AC_UPF01_ext_svc2
+     exit
+   interface vlan 2002
+    description TEST_C_UPF_AC_UPF01_ext_svc2
+    ip address 39.18.146.46/28
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2002 39.18.146.33
+
+vlan 2101
+     name TEST_C_UPF_AC_UPF01_ext_svc3
+     exit
+   interface vlan 2101
+    description TEST_C_UPF_AC_UPF01_ext_svc3
+    ip address 39.18.146.62/28
+    ipv6 address 2001:0E60:E650:0021:2101:3918:146:3e/124
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+     ip route static bfd Vlan2101 39.18.146.49
+     ipv6 route static bfd vlan2101 2001:0E60:E650:0021:2101:3918:146:31
+
+vlan 2102
+     name TEST_C_UPF_AC_UPF01_ext_svc4
+     exit
+   interface vlan 2102
+    description TEST_C_UPF_AC_UPF01_ext_svc4
+    ip address 39.18.146.78/28
+    ipv6 address 2001:0E60:E650:0021:2102:3918:146:4e/124
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+     ip route static bfd Vlan2102 39.18.146.65
+     ipv6 route static bfd vlan2102 2001:0E60:E650:0021:2102:3918:146:41
+
+vlan 2131
+     name TEST_C_UPF_AC_UPF01_srp1
+     exit
+   interface vlan 2131
+    description TEST_C_UPF_AC_UPF01_srp1
+    ip address 39.18.146.86/29
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2131 39.18.146.81
+
+vlan 2132
+     name TEST_C_UPF_AC_UPF01_srp2
+     exit
+   interface vlan 2132
+    description TEST_C_UPF_AC_UPF01_srp2
+    ip address 39.18.146.94/29
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2132 39.18.146.89
+
+
+
+show bfd neighbors 
+show bfd ipv6 neighbors 
