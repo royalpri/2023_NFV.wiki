@@ -1,107 +1,11 @@
 virsh list ## vm이 없는 상태에서 작업
 
+rpm -qa | grep -E "libvirt|qemu-img|qemu-kvm"
+yum install -y *.rpm
+cat /etc/nova/nova.conf | grep rhel
+crudini --set /etc/nova/nova.conf libvirt rhel_workaround false
+cat /etc/nova/nova.conf | grep rhel
+systemctl restart libvirtd
+openstack-service restart nova
 
-[root@lab-nov019 ~]# rpm -qa | grep -E "libvirt|qemu-img|qemu-kvm"
-libvirt-daemon-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-nodedev-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-scsi-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-rbd-3.2.0-14.el7_4.3.x86_64
-qemu-kvm-1.5.3-141.el7_4.2.x86_64
-libvirt-python-3.2.0-3.el7_4.1.x86_64
-libvirt-daemon-driver-nwfilter-3.2.0-14.el7_4.3.x86_64
-qemu-kvm-common-1.5.3-141.el7_4.2.x86_64
-libvirt-daemon-driver-secret-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-core-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-iscsi-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-qemu-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-logical-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-mpath-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-kvm-3.2.0-14.el7_4.3.x86_64
-libvirt-client-3.2.0-14.el7_4.3.x86_64
-libvirt-libs-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-config-nwfilter-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-network-3.2.0-14.el7_4.3.x86_64
-qemu-img-1.5.3-141.el7_4.2.x86_64
-libvirt-daemon-driver-interface-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-gluster-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-disk-3.2.0-14.el7_4.3.x86_64
-libvirt-daemon-driver-storage-3.2.0-14.el7_4.3.x86_64
-[root@lab-nov019 ~]# 
-
-
-
-[root@lab-nov019 rdo-libvirt-qemu-ev]# ls -ltr
-total 16240
--rw-r--r--. 1 root root 1287188 Nov  9  2018 qemu-img-ev-2.10.0-21.el7_5.7.1.x86_64.rpm
--rw-r--r--. 1 root root 3002724 Nov  9  2018 qemu-kvm-ev-2.10.0-21.el7_5.7.1.x86_64.rpm
--rw-r--r--. 1 root root 1140492 Nov  9  2018 qemu-kvm-common-ev-2.10.0-21.el7_5.7.1.x86_64.rpm
--rw-rw-r--. 1 1000 1000  160548 Nov  9  2018 libvirt-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  452212 Nov  9  2018 libvirt-client-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  851668 Nov  9  2018 libvirt-daemon-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  161672 Nov  9  2018 libvirt-daemon-config-network-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  167032 Nov  9  2018 libvirt-daemon-config-nwfilter-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  208208 Nov  9  2018 libvirt-daemon-driver-interface-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  379360 Nov  9  2018 libvirt-daemon-driver-network-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  208388 Nov  9  2018 libvirt-daemon-driver-nodedev-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  231468 Nov  9  2018 libvirt-daemon-driver-nwfilter-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  704204 Nov  9  2018 libvirt-daemon-driver-qemu-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  197848 Nov  9  2018 libvirt-daemon-driver-secret-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  159916 Nov  9  2018 libvirt-daemon-driver-storage-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  394472 Nov  9  2018 libvirt-daemon-driver-storage-core-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  168812 Nov  9  2018 libvirt-daemon-driver-storage-disk-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  169704 Nov  9  2018 libvirt-daemon-driver-storage-gluster-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  166196 Nov  9  2018 libvirt-daemon-driver-storage-iscsi-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  170116 Nov  9  2018 libvirt-daemon-driver-storage-logical-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  164568 Nov  9  2018 libvirt-daemon-driver-storage-mpath-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  171596 Nov  9  2018 libvirt-daemon-driver-storage-rbd-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  166144 Nov  9  2018 libvirt-daemon-driver-storage-scsi-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  159788 Nov  9  2018 libvirt-daemon-kvm-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  341912 Nov  9  2018 libvirt-python-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000 4286168 Nov  9  2018 libvirt-libs-3.8.0-1.el7.x86_64.rpm
--rw-rw-r--. 1 1000 1000  889700 Nov  9  2018 libvirt-daemon-driver-lxc-3.8.0-1.el7.x86_64.rpm
-drwxr-xr-x. 2 root root    4096 Nov 13  2018 repodata
--rw-r--r--. 1 root root     122 Nov 13  2018 rdo-libvirt.repo
-[root@lab-nov019 rdo-libvirt-qemu-ev]# yum install -y *.rpm
-
-
-
-[root@lab-nov019 rdo-libvirt-qemu-ev]# cat /etc/nova/nova.conf | grep rhel
-#rhel_workaround=true
-[root@lab-nov019 rdo-libvirt-qemu-ev]# crudini --set /etc/nova/nova.conf libvirt rhel_workaround false
-[root@lab-nov019 rdo-libvirt-qemu-ev]# cat /etc/nova/nova.conf | grep rhel
-#rhel_workaround=true
-rhel_workaround = false
-[root@lab-nov019 rdo-libvirt-qemu-ev]# systemctl restart libvirtd
-[root@lab-nov019 rdo-libvirt-qemu-ev]# 
-[root@lab-nov019 rdo-libvirt-qemu-ev]# openstack-service restart nova
-
-
-[root@lab-nov019 rdo-libvirt-qemu-ev]# rpm -qa | grep -E "libvirt|qemu-kvm|qemu-img"
-libvirt-daemon-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-core-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-interface-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-iscsi-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-3.8.0-1.el7.x86_64
-libvirt-client-3.8.0-1.el7.x86_64
-libvirt-daemon-kvm-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-network-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-qemu-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-scsi-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-rbd-3.8.0-1.el7.x86_64
-libvirt-daemon-config-nwfilter-3.8.0-1.el7.x86_64
-libvirt-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-nwfilter-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-secret-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-mpath-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-logical-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-lxc-3.8.0-1.el7.x86_64
-qemu-kvm-common-ev-2.10.0-21.el7_5.7.1.x86_64
-libvirt-python-3.8.0-1.el7.x86_64
-libvirt-libs-3.8.0-1.el7.x86_64
-qemu-img-ev-2.10.0-21.el7_5.7.1.x86_64
-libvirt-daemon-driver-nodedev-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-disk-3.8.0-1.el7.x86_64
-libvirt-daemon-driver-storage-gluster-3.8.0-1.el7.x86_64
-libvirt-daemon-config-network-3.8.0-1.el7.x86_64
-qemu-kvm-ev-2.10.0-21.el7_5.7.1.x86_64
-[root@lab-nov019 rdo-libvirt-qemu-ev]# 
+rpm -qa | grep -E "libvirt|qemu-kvm|qemu-img"
