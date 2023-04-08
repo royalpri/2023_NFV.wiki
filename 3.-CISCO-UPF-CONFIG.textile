@@ -22,3 +22,6 @@ cd /flash/sftp
 ls -ltr
 total 188048
 rm -rf UPF01_LAB_config.cfg 
+
+reload
+show version
