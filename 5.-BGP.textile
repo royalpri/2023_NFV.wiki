@@ -1,0 +1,29 @@
+router bgp 65100
+  router-id 200.1.1.1
+  log-neighbor-changes
+  address-family ipv4 unicast
+  address-family ipv6 unicast
+  neighbor 2001:e60:e650:21:2101:3918:146:31
+    remote-as 65101
+    description ### LAB_UPF01_SGI_IPv6_A ###
+    address-family ipv6 unicast
+  neighbor 2001:e60:e650:21:2102:3918:146:41
+    remote-as 65101
+    description ### LAB_UPF01_SGI_IPv6_B ###
+    address-family ipv6 unicast
+  neighbor 39.18.146.17
+    remote-as 65101
+    description ### LAB_UPF01_SAE_A ###
+    address-family ipv4 unicast
+  neighbor 39.18.146.33
+    remote-as 65101
+    description ### LAB_UPF01_SAE_B ###
+    address-family ipv4 unicast
+  neighbor 39.18.146.49
+    remote-as 65101
+    description ### LAB_UPF01_SGI_A ###
+    address-family ipv4 unicast
+  neighbor 39.18.146.65
+    remote-as 65101
+    description ### LAB_UPF01_SGI_B ###
+    address-family ipv4 unicast
