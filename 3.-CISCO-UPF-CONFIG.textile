@@ -1,3 +1,4 @@
+1. boot priotiry 설정
 show boot
 
 boot system priority 10 \
@@ -6,6 +7,8 @@ boot system priority 10 \
 
 dir /flash/sftp
 
+
+2. config 설정
 autoconfirm
 
 config
@@ -14,8 +17,7 @@ cli hidden
 ..
 
 
-
-
+3. bash 수정
 cli test-commands password boxer
 debug bang bash
 cd /flash/sftp
