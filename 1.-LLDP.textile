@@ -1,3 +1,7 @@
+1. lldp 설치
+
+1) sh 파일 확인
+
 cksum display_int.sh
 3917146379 464 display_int.sh
 cksum lldp_dis_fw.sh
@@ -11,7 +15,7 @@ cksum lldp_check.sh
 #chmod -R 700 lldp_install
 #cd lldp_install
 
-스크립트 실행
+2) lldp 설치
 
 ./display_int.sh
 결과값(DELL서버)
@@ -47,22 +51,21 @@ p7p3
 p7p4
 p8p1
 p8p2
+
+
 #yum install -y lldpad
 
-systemctl enable lldpad
-systemctl start lldpad
-작업디렉토리 이동
-#cd lldp_install
-스크립트 실행
+#systemctl enable lldpad
+#systemctl start lldpad
 
-./lldp_dis_fw.sh
+
+
+
+#./lldp_dis_fw.sh
 (오류가 없으면 정상)
-작업디렉토리 이동
-#cd lldp_install
 
-스크립트 실행
 
-./lldp_enable.sh
+#./lldp_enable.sh
 adminStatus = rxtx
 enableTx = yes
 enableTx = yes
@@ -70,8 +73,6 @@ enableTx = yes
 enableTx = yes
 enableTx = yes
 adminStatus = rxtx
-작업디렉토리 이동
-#cd lldp_install
 
 스크립트 실행
 #./lldp_check.sh
@@ -87,10 +88,8 @@ Port Description TLV
 topology/pod-2/paths-2022/pathep-[eth1/20]
 
 
-
-
-
-======= 2.10.19.82 ===========
+2. /etc/rc.local 설정
+1) 2.10.19.82 
 
 [root@doneec01nov011 ~]# ethtool -i p1p1
 driver: i40e
@@ -145,7 +144,7 @@ done
 fi
 
 
-======= 2.4.10 ===========
+2) 2.4.10 
 
 
 [root@sojgcc01nov035 ~]# ethtool -i p1p1
