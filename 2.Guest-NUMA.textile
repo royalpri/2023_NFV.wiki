@@ -1,11 +1,22 @@
+rdo-libvirt-qemu-ev.tgz 파일 확인
+
 virsh list ## vm이 없는 상태에서 작업
 
 rpm -qa | grep -E "libvirt|qemu-img|qemu-kvm"
+
+1. libvirt, qemu 업데이트
 yum install -y *.rpm
+
 cat /etc/nova/nova.conf | grep rhel
+
+2. nova.conf 수정
 crudini --set /etc/nova/nova.conf libvirt rhel_workaround false
+
 cat /etc/nova/nova.conf | grep rhel
+
+3. 데몬 재기동
 systemctl restart libvirtd
+
 openstack-service restart nova
 
 rpm -qa | grep -E "libvirt|qemu-kvm|qemu-img"
