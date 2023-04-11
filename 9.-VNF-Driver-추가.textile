@@ -1,0 +1,43 @@
+1. cli 접속
+vnfm-cli
+vnf-driver-list
+
+2. driver 업로드
+mark-vnf-driver-list
+
+mark-element-upload
+Input the element path to upload : /home/mano/driver_vnf_sol002_rest_1_0_0.jar
+
+3. catagorize
+mark-element-list  
+mark-element-categorize 
+
+
+Select Element
+which : 5
+
+Select Category
+0. VNF_PACKAGE
+1. VNF_DESCRIPTOR
+2. VM_IMAGE
+3. SW_PACKAGE
+4. VNF_DRIVER
+5. ELEMENT
+6. NS_TEMPLATE
+7. NS_DESCRIPTOR
+8. WORKFLOW
+9. USER_DATA
+10. APPLICATION
+11. ECA_RULE
+which : 4
+
+4. driver 추가
+
+vnf-driver-add 
+
+Select VnfDriver
+which : 1
+
+
+5. driver 확인
+vnf-driver-list
