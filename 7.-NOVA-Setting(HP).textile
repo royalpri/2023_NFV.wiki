@@ -49,7 +49,7 @@ echo 4 > /sys/class/net/ens6f1/device/sriov_numvfs
 ip link set ens6f1 up
 echo 4 > /sys/class/net/ens6f0/device/sriov_numvfs
 ip link set ens6f0 up
-
+systemctl restart neutron-sriov-nic-agent.service
 
 실행
 
