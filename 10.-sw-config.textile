@@ -1,0 +1,313 @@
+1. 시스코UPF01
+
+================================
+ vlan, interface,bfd 설정
+================================
+
+
+config terminal
+   vlan 2001
+     name TEST_C_UPF_AC_UPF01_ext_svc1
+     exit
+   interface vlan 2001
+    description TEST_C_UPF_AC_UPF01_ext_svc1
+    ip address 39.18.146.30/28
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2001 39.18.146.17
+
+vlan 2002
+     name TEST_C_UPF_AC_UPF01_ext_svc2
+     exit
+   interface vlan 2002
+    description TEST_C_UPF_AC_UPF01_ext_svc2
+    ip address 39.18.146.46/28
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2002 39.18.146.33
+
+vlan 2101
+     name TEST_C_UPF_AC_UPF01_ext_svc3
+     exit
+   interface vlan 2101
+    description TEST_C_UPF_AC_UPF01_ext_svc3
+    ip address 39.18.146.62/28
+    ipv6 address 2001:0E60:E650:0021:2101:3918:146:3e/124
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+     ip route static bfd Vlan2101 39.18.146.49
+     ipv6 route static bfd vlan2101 2001:0E60:E650:0021:2101:3918:146:31
+
+vlan 2102
+     name TEST_C_UPF_AC_UPF01_ext_svc4
+     exit
+   interface vlan 2102
+    description TEST_C_UPF_AC_UPF01_ext_svc4
+    ip address 39.18.146.78/28
+    ipv6 address 2001:0E60:E650:0021:2102:3918:146:4e/124
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+     ip route static bfd Vlan2102 39.18.146.65
+     ipv6 route static bfd vlan2102 2001:0E60:E650:0021:2102:3918:146:41
+
+vlan 2131
+     name TEST_C_UPF_AC_UPF01_srp1
+     exit
+   interface vlan 2131
+    description TEST_C_UPF_AC_UPF01_srp1
+    ip address 39.18.146.86/29
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2131 39.18.146.81
+
+vlan 2132
+     name TEST_C_UPF_AC_UPF01_srp2
+     exit
+   interface vlan 2132
+    description TEST_C_UPF_AC_UPF01_srp2
+    ip address 39.18.146.94/29
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2132 39.18.146.89
+
+
+
+show bfd neighbors 
+show bfd ipv6 neighbors 
+
+
+
+================================
+ IP ROUTE (Loopback IP)
+================================
+
+ip route 39.18.146.1/32 Vlan2001 39.18.146.17 name C_UPF_01_SAE_A
+ip route 39.18.146.1/32 Vlan2002 39.18.146.33 name C_UPF_01_SAE_B
+ip route 39.18.146.2/32 Vlan2001 39.18.146.17 name C_UPF_01_SAE_A
+ip route 39.18.146.2/32 Vlan2002 39.18.146.33 name C_UPF_01_SAE_B
+ip route 39.18.146.3/32 Vlan2001 39.18.146.17 name C_UPF_01_SAE_A
+ip route 39.18.146.3/32 Vlan2002 39.18.146.33 name C_UPF_01_SAE_B
+ip route 39.18.146.4/32 Vlan2001 39.18.146.17 name C_UPF_01_SAE_A
+ip route 39.18.146.4/32 Vlan2002 39.18.146.33 name C_UPF_01_SAE_B
+ip route 39.18.146.5/32 Vlan2131 39.18.146.81 name C_UPF_01_SRP_A
+ip route 39.18.146.5/32 Vlan2132 39.18.146.89 name C_UPF_01_SRP_B
+
+
+
+
+
+
+================================
+ bgp 설정
+================================
+
+router bgp 65100
+  router-id 200.1.1.1
+  log-neighbor-changes
+  address-family ipv4 unicast
+  address-family ipv6 unicast
+  neighbor 2001:e60:e650:21:2101:3918:146:31
+    remote-as 65101
+    description ### LAB_UPF01_SGI_IPv6_A ###
+    address-family ipv6 unicast
+  neighbor 2001:e60:e650:21:2102:3918:146:41
+    remote-as 65101
+    description ### LAB_UPF01_SGI_IPv6_B ###
+    address-family ipv6 unicast
+  neighbor 39.18.146.17
+    remote-as 65101
+    description ### LAB_UPF01_SAE_A ###
+    address-family ipv4 unicast
+  neighbor 39.18.146.33
+    remote-as 65101
+    description ### LAB_UPF01_SAE_B ###
+    address-family ipv4 unicast
+  neighbor 39.18.146.49
+    remote-as 65101
+    description ### LAB_UPF01_SGI_A ###
+    address-family ipv4 unicast
+  neighbor 39.18.146.65
+    remote-as 65101
+    description ### LAB_UPF01_SGI_B ###
+    address-family ipv4 unicast
+
+
+
+※ ACT UPF SAE Loopback INTERFACE는 스위치와 BGP 연동 후에 Up으로 변경됨
+
+[sae]LAB_CISCO_UPF01# show ip interface summary 
+Interface Name                 Address/Mask        Port               Status
+============================== =================== ================== ======
+1/10_s1u_sx_lab_nov_p1p2_phy110_v2001 39.18.146.17/28     1/10 untagged      UP       
+1/11_s1u_sx_lab_nov_p3p2_phy150_v2002 39.18.146.33/28     1/11 untagged      UP       
+PGW-GTPU                       39.18.146.3/32      Loopback           UP       
+SGW-GTPU-egress                39.18.146.2/32      Loopback           UP       
+SGW-GTPU-ingress               39.18.146.1/32      Loopback           UP       
+SX-U                           39.18.146.4/32      Loopback           UP   
+
+
+
+
+2. 시스코UPF03
+
+================================
+ vlan, interface,bfd 설정
+================================
+
+
+config terminal
+   vlan 2005
+     name TEST_C_UPF_AC_UPF03_ext_svc1
+     exit
+   interface vlan 2005
+    description TEST_C_UPF_AC_UPF03_ext_svc1
+    ip address 39.18.147.30/28
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2005 39.18.147.17
+
+vlan 2006
+     name TEST_C_UPF_AC_UPF03_ext_svc2
+     exit
+   interface vlan 2006
+    description TEST_C_UPF_AC_UPF03_ext_svc2
+    ip address 39.18.147.46/28
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2006 39.18.147.33
+
+vlan 2105
+     name TEST_C_UPF_AC_UPF03_ext_svc3
+     exit
+   interface vlan 2105
+    description TEST_C_UPF_AC_UPF03_ext_svc3
+    ip address 39.18.147.62/28
+    ipv6 address 2001:0E60:E650:0021:2105:3918:147:3e/124
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+     ip route static bfd Vlan2105 39.18.147.49
+     ipv6 route static bfd vlan2105 2001:0E60:E650:0021:2105:3918:147:31
+
+vlan 2106
+     name TEST_C_UPF_AC_UPF03_ext_svc4
+     exit
+   interface vlan 2106
+    description TEST_C_UPF_AC_UPF03_ext_svc4
+    ip address 39.18.147.78/28
+    ipv6 address 2001:0E60:E650:0021:2106:3918:147:4e/124
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+     ip route static bfd Vlan2106 39.18.147.65
+     ipv6 route static bfd vlan2106 2001:0E60:E650:0021:2106:3918:147:41
+
+vlan 2135
+     name TEST_C_UPF_AC_UPF03_srp1
+     exit
+   interface vlan 2135
+    description TEST_C_UPF_AC_UPF03_srp1
+    ip address 39.18.147.86/29
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2135 39.18.147.81
+
+vlan 2136
+     name TEST_C_UPF_AC_UPF03_srp2
+     exit
+   interface vlan 2136
+    description TEST_C_UPF_AC_UPF03_srp2
+    ip address 39.18.147.94/29
+    no shutdown
+    bfd interval 200 min_rx 200 multiplier 5
+    no bfd echo
+    no ip redirect
+    exit
+   ip route static bfd Vlan2136 39.18.147.89
+
+
+
+================================
+ IP ROUTE (Loopback IP)
+================================
+
+
+ip route 39.18.147.1/32 Vlan2005 39.18.147.17 name C_UPF_03_SAE_A
+ip route 39.18.147.2/32 Vlan2005 39.18.147.17 name C_UPF_03_SAE_A
+ip route 39.18.147.3/32 Vlan2005 39.18.147.17 name C_UPF_03_SAE_A
+ip route 39.18.147.4/32 Vlan2005 39.18.147.17 name C_UPF_03_SAE_A
+
+ip route 39.18.147.1/32 Vlan2006 39.18.147.33 name C_UPF_03_SAE_B
+ip route 39.18.147.2/32 Vlan2006 39.18.147.33 name C_UPF_03_SAE_B
+ip route 39.18.147.3/32 Vlan2006 39.18.147.33 name C_UPF_03_SAE_B
+ip route 39.18.147.4/32 Vlan2006 39.18.147.33 name C_UPF_03_SAE_B
+
+
+ip route 39.18.147.5/32 Vlan2135 39.18.147.81 name C_UPF_03_SRP_A
+ip route 39.18.147.5/32 Vlan2136 39.18.147.89 name C_UPF_03_SRP_B
+
+
+================================
+ bgp 설정
+================================
+
+
+
+
+router bgp 65100
+  neighbor 2001:e60:e650:21:2105:3918:147:31
+    remote-as 65101
+    description ### LAB_UPF01_SGI_IPv6_A ###
+    address-family ipv6 unicast
+  neighbor 2001:e60:e650:21:2106:3918:147:41
+    remote-as 65101
+    description ### LAB_UPF01_SGI_IPv6_B ###
+    address-family ipv6 unicast
+  neighbor 39.18.147.17
+    remote-as 65101
+    description ### LAB_UPF01_SAE_A ###
+    address-family ipv4 unicast
+  neighbor 39.18.147.33
+    remote-as 65101
+    description ### LAB_UPF01_SAE_B ###
+    address-family ipv4 unicast
+  neighbor 39.18.147.49
+    remote-as 65101
+    description ### LAB_UPF01_SGI_A ###
+    address-family ipv4 unicast
+  neighbor 39.18.147.65
+    remote-as 65101
+    description ### LAB_UPF01_SGI_B ###
+    address-family ipv4 unicast
+
