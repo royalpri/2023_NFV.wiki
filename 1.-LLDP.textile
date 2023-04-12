@@ -196,3 +196,13 @@ do
 done
 
 fi
+
+
+
+=== 2960 스위치 lldp 설정 ===
+configure terminal 
+lldp run 
+interface gigabitEthernet 0/7
+lldp transmit 
+lldp receive 
+end
