@@ -26,7 +26,7 @@ echo 0 > /sys/class/net/p3p2/device/sriov_numvfs
 echo 0 > /sys/class/net/p3p1/device/sriov_numvfs
 echo 0 > /sys/class/net/p8p1/device/sriov_numvfs
 echo 0 > /sys/class/net/p8p2/device/sriov_numvfs
-
+systemctl restart neutron-sriov-nic-agent.service
 
 2. rc.local 설정
 
