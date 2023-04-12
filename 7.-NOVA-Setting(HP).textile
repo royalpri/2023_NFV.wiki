@@ -79,26 +79,8 @@ network_vlan_ranges =physnet10:100:399,physnet20:100:399,physnet30:100:399,physn
 
 
 
-cat /proc/net/bonding/bond8
-vi /etc/sysconfig/network-scripts/ifcfg-ens1f0
-#MASTER=bond8
-#SLAVE=yes
-
-vi /etc/sysconfig/network-scripts/ifcfg-ens3f0
-#MASTER=bond8
-#SLAVE=yes
-
-rm -f /etc/sysconfig/network-scripts/ifcfg-bond8
-
-lsmod | grep bonding
-
-rmmod bonding
-lsmod | grep bonding
 
 systemctl restart network
-
-*)OSC 프로세스를 재기동 주고 NOVA 프로세스를 재기동 줘야 함. 
-그렇지 않으면 아래 Error#1,2 발생
 
 
 [OSC] 
