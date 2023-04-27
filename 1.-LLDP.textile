@@ -1,3 +1,14 @@
+systemctl restart lldpad
+
+lldptool set-lldp -i ens1f1 adminStatus=rxtx
+lldptool -T -i ens1f1 -V sysName enableTx=yes
+lldptool -T -i ens1f1 -V portDesc enableTx=yes
+lldptool -T -i ens1f1 -V sysDesc enableTx=yes
+lldptool -T -i ens1f1 -V sysCap enableTx=yes
+lldptool -T -i ens1f1 -V mngAddr enableTx=yes
+
+
+
 1. lldp 설치
 
 1) sh 파일 확인
