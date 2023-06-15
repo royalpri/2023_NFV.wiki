@@ -18,6 +18,8 @@ interface Vlan10
 
 end
 
+show vlan brief
+
 
                  
 
@@ -41,7 +43,7 @@ interface Vlan10
 
 end
 
-
+show vlan brief
 
 [SW03]
 enable
@@ -63,6 +65,8 @@ interface Ethernet0/1
 
 end
 
+show interface trunk
+
 [SW04]
 enable
 
@@ -83,11 +87,13 @@ interface Ethernet0/1
 
 end
 
+show interface trunk
 
 
 
 
-
+[SW01]
+ping 10.0.0.2   ### 성공하는 지 확인
 
 
                  
