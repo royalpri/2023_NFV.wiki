@@ -1,0 +1,93 @@
+[SW01]
+enable
+
+config terminal
+no cdp run
+vlan 10
+
+hostname sw01
+
+
+
+interface Ethernet0/0
+ switchport access vlan 10
+ exit
+
+interface Vlan10
+ ip address 10.0.0.1 255.255.255.0
+
+end
+
+
+                 
+
+[SW02]
+enable
+
+config terminal
+no cdp run
+vlan 10
+
+hostname sw02
+
+
+
+interface Ethernet0/0
+ switchport access vlan 10
+ exit
+
+interface Vlan10
+ ip address 10.0.0.2 255.255.255.0
+
+end
+
+
+
+[SW03]
+enable
+
+config terminal
+no cdp run
+vlan 10
+
+hostname sw03
+
+
+interface Ethernet0/0
+ switchport access vlan 10
+ exit
+
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+end
+
+[SW04]
+enable
+
+config terminal
+no cdp run
+vlan 10
+
+hostname sw04
+
+
+interface Ethernet0/0
+ switchport access vlan 10
+ exit
+
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+end
+
+
+
+
+
+
+
+
+                 
