@@ -7,6 +7,7 @@ show ip
 ip 10.0.0.2/24
 
 SW01>
+enable
 config terminal
 no cdp run
 vlan 10,20
@@ -18,7 +19,9 @@ interface Ethernet0/1
  switchport access vlan 10
  exit
 
-SW02> config terminal
+SW02> 
+enable
+config terminal
 no cdp run
 vlan 10,20
 exit
