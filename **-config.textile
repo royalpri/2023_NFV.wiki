@@ -1,11 +1,12 @@
 config terminal
 vlan 10
 exit
-interface Ethernet0/0
- switchport access vlan 10
- no shutdown
 
-interface Ethernet0/1
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+interface Ethernet0/0
  switchport access vlan 10
  no shutdown
 end
