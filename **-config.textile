@@ -1,13 +1,34 @@
+VPCS01>  
+show ip
+ip 10.0.0.1/24
+
+VPCS#02>
+show ip
+ip 10.0.0.2/24
+
+SW01>
 config terminal
-vlan 10
+no cdp run
+vlan 10,20
 exit
-
 interface Ethernet0/0
- switchport trunk encapsulation dot1q
- switchport mode trunk
- no shutdown
-
+ switchport access vlan 10
+ exit
 interface Ethernet0/1
  switchport access vlan 10
- no shutdown
-end
+ exit
+
+SW02> config terminal
+no cdp run
+vlan 10,20
+exit
+interface Ethernet0/0
+ switchport access vlan 20
+ exit
+interface Ethernet0/1
+ switchport access vlan 20
+ exit    
+
+
+VPCS01>  
+ping 10.0.0.2
